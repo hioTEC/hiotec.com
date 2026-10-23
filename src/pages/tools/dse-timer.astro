@@ -925,7 +925,7 @@ import Base from '../../layouts/Base.astro';
     const target = resolveTarget(rawSubject);
     if (!target) return;
 
-    const paper = q.get('p') ?? q.get('paper') ?? '自訂卷別';
+    const paper = q.get('p') ?? q.get('paper') ?? '';
     const rawDuration = q.get('m') ?? q.get('duration');
     const duration = rawDuration ? parseInt(rawDuration, 10) : NaN;
     const time = Number.isFinite(duration) && duration > 0 ? duration : (target.time ?? 60);
@@ -1044,7 +1044,8 @@ import Base from '../../layouts/Base.astro';
 
     (document.getElementById('infoVenueCode') as HTMLElement).textContent = examData.venueCode;
     (document.getElementById('infoVenueName') as HTMLElement).textContent = examData.venueName;
-    (document.getElementById('infoSubject') as HTMLElement).textContent = `${examData.subject} - ${examData.paper}`;
+    (document.getElementById('infoSubject') as HTMLElement).textContent =
+      examData.paper ? `${examData.subject} - ${examData.paper}` : examData.subject;
     (document.getElementById('infoLang') as HTMLElement).textContent = examData.lang;
 
     const year = startObj.getFullYear();
