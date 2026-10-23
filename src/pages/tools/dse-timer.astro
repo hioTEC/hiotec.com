@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
   title="DSE Timer — HioTEC"
   description="DSE 考場模擬計時器，支援廣東話語音提示、模擬時鐘、全螢幕模式。"
   noFooter={true}
+  noNav={true}
 >
   <div class="timer-app">
     <!-- App Header -->
@@ -829,24 +830,29 @@ import Base from '../../layouts/Base.astro';
 
 <script>
   // --- Data ---
-  const subjectsData = {
+  interface Paper { name: string; time: number; code?: string }
+  interface Subject { code: string; name: string; papers: Paper[] }
+
+  const subjectsData: { core: Subject[]; electives: Subject[] } = {
     core: [
-      { name: '中國語文 (Chin Lang)', papers: [{ name: '卷一 (閱讀)', time: 90 }, { name: '卷二 (寫作)', time: 135 }] },
-      { name: '英國語文 (Eng Lang)', papers: [{ name: 'Paper 1 (Reading)', time: 90 }, { name: 'Paper 2 (Writing)', time: 120 }, { name: 'Paper 3 (Listening)', time: 130 }] },
-      { name: '數學必修 (Math Comp)', papers: [{ name: 'Paper 1 (LQ)', time: 135 }, { name: 'Paper 2 (MC)', time: 75 }] },
-      { name: '數學延伸 (Math Ext)', papers: [{ name: 'M1 (Calculus)', time: 150 }, { name: 'M2 (Algebra)', time: 150 }] },
-      { name: '公民與社會發展 (CS)', papers: [{ name: 'One Paper', time: 120 }] },
+      { code: 'CHI', name: '中國語文 (Chin Lang)', papers: [{ name: '卷一 (閱讀)', time: 90 }, { name: '卷二 (寫作)', time: 135 }] },
+      { code: 'ENG', name: '英國語文 (Eng Lang)', papers: [{ name: 'Paper 1 (Reading)', time: 90 }, { name: 'Paper 2 (Writing)', time: 120 }, { name: 'Paper 3 (Listening)', time: 130 }] },
+      { code: 'MATH', name: '數學必修 (Math Comp)', papers: [{ name: 'Paper 1 (LQ)', time: 135 }, { name: 'Paper 2 (MC)', time: 75 }] },
+      { code: 'MEXT', name: '數學延伸 (Math Ext)', papers: [{ name: 'M1 (Calculus)', code: 'M1', time: 150 }, { name: 'M2 (Algebra)', code: 'M2', time: 150 }] },
+      { code: 'CSD', name: '公民與社會發展 (CS)', papers: [{ name: 'One Paper', time: 120 }] },
     ],
     electives: [
-      { name: '物理 (Physics)', papers: [{ name: 'Paper 1', time: 150 }, { name: 'Paper 2', time: 60 }] },
-      { name: '化學 (Chemistry)', papers: [{ name: 'Paper 1', time: 150 }, { name: 'Paper 2', time: 60 }] },
-      { name: '生物 (Biology)', papers: [{ name: 'Paper 1', time: 150 }, { name: 'Paper 2', time: 60 }] },
-      { name: '經濟 (Economics)', papers: [{ name: 'Paper 1', time: 60 }, { name: 'Paper 2', time: 150 }] },
-      { name: '企業會計 (BAFS)', papers: [{ name: 'Paper 1', time: 75 }, { name: 'Paper 2 (Acct)', time: 135 }] },
-      { name: '地理 (Geography)', papers: [{ name: 'Paper 1', time: 150 }, { name: 'Paper 2', time: 75 }] },
-      { name: '歷史 (History)', papers: [{ name: 'Paper 1', time: 120 }, { name: 'Paper 2', time: 75 }] },
-      { name: '中史 (Chi Hist)', papers: [{ name: '卷一', time: 135 }, { name: '卷二', time: 80 }] },
-      { name: '資訊科技 (ICT)', papers: [{ name: 'Paper 1', time: 120 }, { name: 'Paper 2', time: 90 }] },
+      { code: 'PHY', name: '物理 (Physics)', papers: [{ name: 'Paper 1', time: 150 }, { name: 'Paper 2', time: 60 }] },
+      { code: 'CHEM', name: '化學 (Chemistry)', papers: [{ name: 'Paper 1', time: 150 }, { name: 'Paper 2', time: 60 }] },
+      { code: 'BIO', name: '生物 (Biology)', papers: [{ name: 'Paper 1', time: 150 }, { name: 'Paper 2', time: 60 }] },
+      { code: 'ECON', name: '經濟 (Economics)', papers: [{ name: 'Paper 1', time: 60 }, { name: 'Paper 2', time: 150 }] },
+      { code: 'BAFS', name: '企業會計 (BAFS)', papers: [{ name: 'Paper 1', time: 75 }, { name: 'Paper 2 (Acct)', time: 135 }] },
+      { code: 'GEOG', name: '地理 (Geography)', papers: [{ name: 'Paper 1', time: 150 }, { name: 'Paper 2', time: 75 }] },
+      { code: 'HIST', name: '歷史 (History)', papers: [{ name: 'Paper 1', time: 120 }, { name: 'Paper 2', time: 75 }] },
+      // THS 2025 onwards: Paper 1 = 1h30 (MC + data response), Paper 2 = 1h45 (essays).
+      { code: 'THS', name: '旅遊與款待 (THS)', papers: [{ name: '卷一 (MC + 資料回應)', time: 90 }, { name: '卷二 (論述)', time: 105 }] },
+      { code: 'CHIST', name: '中史 (Chi Hist)', papers: [{ name: '卷一', time: 135 }, { name: '卷二', time: 80 }] },
+      { code: 'ICT', name: '資訊科技 (ICT)', papers: [{ name: 'Paper 1', time: 120 }, { name: 'Paper 2', time: 90 }] },
     ],
   };
 
@@ -856,7 +862,10 @@ import Base from '../../layouts/Base.astro';
   let isVoiceEnabled = false;
   let timerInterval: number | null = null;
   let voiceFlags: Record<string, boolean> = {};
-  let defaultSettings = { code: 'HKEAA', venue: 'Hong Kong Examinations and Assessment Authority' };
+  // UISG = 廣州譽德萊外籍人員子女學校. HKEAA was the pre-2627 default; it is treated as
+  // "unset" on load so a returning browser does not keep showing the old authority.
+  const LEGACY_DEFAULT = { code: 'HKEAA', venue: 'Hong Kong Examinations and Assessment Authority' };
+  let defaultSettings = { code: 'UISG', venue: '廣州譽德萊外籍人員子女學校' };
 
   // --- Init ---
   function init() {
@@ -888,6 +897,58 @@ import Base from '../../layouts/Base.astro';
     document.getElementById('settingsModal')?.addEventListener('click', (e) => {
       if (e.target === e.currentTarget) closeSettings();
     });
+
+    applyDeepLink();
+  }
+
+  // --- Deep link: 考表 → timer ---------------------------------------------
+  // ?sub=THS&p=Paper 1&d=2026-10-28&s=11:00&m=90&code=3202&venue=…&lang=中文
+  // sub accepts the subject code (THS) or the full menu name. date + start +
+  // duration present means the exam is fully specified, so skip menu and setup.
+  function resolveTarget(value: string): { subject: string; paper?: string; time?: number } | null {
+    const key = value.trim();
+    if (!key) return null;
+    const all = [...subjectsData.core, ...subjectsData.electives];
+    for (const s of all) {
+      const p = s.papers.find(pp => pp.code?.toUpperCase() === key.toUpperCase());
+      if (p) return { subject: s.name, paper: p.name, time: p.time };
+    }
+    const s = all.find(x => x.code.toUpperCase() === key.toUpperCase()) ?? all.find(x => x.name === key);
+    return s ? { subject: s.name } : { subject: key };
+  }
+
+  function applyDeepLink() {
+    const q = new URLSearchParams(window.location.search);
+    const rawSubject = q.get('sub') ?? q.get('subject');
+    if (!rawSubject) return;
+
+    const target = resolveTarget(rawSubject);
+    if (!target) return;
+
+    const paper = q.get('p') ?? q.get('paper') ?? '自訂卷別';
+    const rawDuration = q.get('m') ?? q.get('duration');
+    const duration = rawDuration ? parseInt(rawDuration, 10) : NaN;
+    const time = Number.isFinite(duration) && duration > 0 ? duration : (target.time ?? 60);
+
+    toSetup(target.subject, target.paper ?? paper, time);
+
+    const date = q.get('d') ?? q.get('date');
+    const start = q.get('s') ?? q.get('start');
+    const code = q.get('code');
+    const venue = q.get('venue');
+    const lang = q.get('lang');
+
+    if (date) (document.getElementById('inputDate') as HTMLInputElement).value = date;
+    if (start) (document.getElementById('inputStartTime') as HTMLInputElement).value = start;
+    if (code) (document.getElementById('inputCode') as HTMLInputElement).value = code;
+    if (venue) (document.getElementById('inputVenue') as HTMLInputElement).value = venue;
+    if (lang) {
+      const select = document.getElementById('inputLang') as HTMLSelectElement;
+      select.value = /^(en|english|英文)$/i.test(lang) ? '英文' : '中文';
+    }
+
+    // Fully specified by the schedule → go straight to the live timer view.
+    if (date && start) startExam();
   }
 
   // --- Render Menu ---
@@ -1041,7 +1102,16 @@ import Base from '../../layouts/Base.astro';
   function loadSettings() {
     try {
       const saved = localStorage.getItem('dseTimerSettings');
-      if (saved) defaultSettings = JSON.parse(saved);
+      if (!saved) return;
+      const parsed = JSON.parse(saved);
+      if (!parsed || typeof parsed !== 'object') return;
+      // A browser that never touched the setting stores the old HKEAA default;
+      // drop it instead of carrying a stale authority into every new exam.
+      if (parsed.code === LEGACY_DEFAULT.code && parsed.venue === LEGACY_DEFAULT.venue) {
+        localStorage.removeItem('dseTimerSettings');
+        return;
+      }
+      defaultSettings = { ...defaultSettings, ...parsed };
     } catch {}
   }
 

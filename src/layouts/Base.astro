@@ -8,6 +8,8 @@ interface Props {
   description?: string;
   ogImage?: string;
   noFooter?: boolean;
+  /** Full-bleed tools own the whole viewport and render their own header. */
+  noNav?: boolean;
 }
 
 const {
@@ -15,6 +17,7 @@ const {
   description = 'HioTEC — 為 DSE 學生而建的學習工具集合',
   ogImage = '/og-image.png',
   noFooter = false,
+  noNav = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://hiotec.com');
@@ -76,7 +79,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://hiotec.c
   </head>
   <body>
     <a href="#main-content" class="skip-nav">跳至主要內容</a>
-    <Nav />
+    {!noNav && <Nav />}
     <main id="main-content">
       <slot />
     </main>
