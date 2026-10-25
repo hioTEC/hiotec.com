@@ -830,31 +830,24 @@ import Base from '../../layouts/Base.astro';
 
 <script>
   // --- Data ---
+  // The subject and paper catalog is generated, never hand-edited:
+  //   academic-core$ ac products exam-schedule timer-config --out ../hiotec.com/src/data/dse-timer.json
+  // It reads the school's subjects plus the current batch's exam_blocks, so a
+  // paper the timetable sits (SCI, CES, ENG Paper 4) is always in the menu and a
+  // paper whose school sitting is shorter than the official HKDSE time carries
+  // the school's length. Official times fill in every paper the school is not
+  // sitting this batch.
+  import catalog from '../../data/dse-timer.json';
+
   interface Paper { name: string; time: number; code?: string }
   interface Subject { code: string; name: string; papers: Paper[] }
+  interface TimerCatalog {
+    defaults: { code: string; venue: string };
+    core: Subject[];
+    electives: Subject[];
+  }
 
-  const subjectsData: { core: Subject[]; electives: Subject[] } = {
-    core: [
-      { code: 'CHI', name: '中國語文 (Chin Lang)', papers: [{ name: '卷一 (閱讀)', time: 90 }, { name: '卷二 (寫作)', time: 135 }] },
-      { code: 'ENG', name: '英國語文 (Eng Lang)', papers: [{ name: 'Paper 1 (Reading)', time: 90 }, { name: 'Paper 2 (Writing)', time: 120 }, { name: 'Paper 3 (Listening)', time: 130 }] },
-      { code: 'MATH', name: '數學必修 (Math Comp)', papers: [{ name: 'Paper 1 (LQ)', time: 135 }, { name: 'Paper 2 (MC)', time: 75 }] },
-      { code: 'MEXT', name: '數學延伸 (Math Ext)', papers: [{ name: 'M1 (Calculus)', code: 'M1', time: 150 }, { name: 'M2 (Algebra)', code: 'M2', time: 150 }] },
-      { code: 'CSD', name: '公民與社會發展 (CS)', papers: [{ name: 'One Paper', time: 120 }] },
-    ],
-    electives: [
-      { code: 'PHY', name: '物理 (Physics)', papers: [{ name: 'Paper 1', time: 150 }, { name: 'Paper 2', time: 60 }] },
-      { code: 'CHEM', name: '化學 (Chemistry)', papers: [{ name: 'Paper 1', time: 150 }, { name: 'Paper 2', time: 60 }] },
-      { code: 'BIO', name: '生物 (Biology)', papers: [{ name: 'Paper 1', time: 150 }, { name: 'Paper 2', time: 60 }] },
-      { code: 'ECON', name: '經濟 (Economics)', papers: [{ name: 'Paper 1', time: 60 }, { name: 'Paper 2', time: 150 }] },
-      { code: 'BAFS', name: '企業會計 (BAFS)', papers: [{ name: 'Paper 1', time: 75 }, { name: 'Paper 2 (Acct)', time: 135 }] },
-      { code: 'GEOG', name: '地理 (Geography)', papers: [{ name: 'Paper 1', time: 150 }, { name: 'Paper 2', time: 75 }] },
-      { code: 'HIST', name: '歷史 (History)', papers: [{ name: 'Paper 1', time: 120 }, { name: 'Paper 2', time: 75 }] },
-      // THS 2025 onwards: Paper 1 = 1h30 (MC + data response), Paper 2 = 1h45 (essays).
-      { code: 'THS', name: '旅遊與款待 (THS)', papers: [{ name: '卷一 (MC + 資料回應)', time: 90 }, { name: '卷二 (論述)', time: 105 }] },
-      { code: 'CHIST', name: '中史 (Chi Hist)', papers: [{ name: '卷一', time: 135 }, { name: '卷二', time: 80 }] },
-      { code: 'ICT', name: '資訊科技 (ICT)', papers: [{ name: 'Paper 1', time: 120 }, { name: 'Paper 2', time: 90 }] },
-    ],
-  };
+  const subjectsData: TimerCatalog = catalog as TimerCatalog;
 
   // --- State ---
   let currentView = 'menu';
@@ -865,7 +858,7 @@ import Base from '../../layouts/Base.astro';
   // UISG = 廣州譽德萊外籍人員子女學校. HKEAA was the pre-2627 default; it is treated as
   // "unset" on load so a returning browser does not keep showing the old authority.
   const LEGACY_DEFAULT = { code: 'HKEAA', venue: 'Hong Kong Examinations and Assessment Authority' };
-  let defaultSettings = { code: 'UISG', venue: '廣州譽德萊外籍人員子女學校' };
+  let defaultSettings = { ...subjectsData.defaults };
 
   // --- Init ---
   function init() {

@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "academic_year": "2627",
+  "batch": "2627-SA1",
+  "generated_from": "data/<year>/assessments/<batch>.yaml#exam_blocks",
+  "defaults": {
+    "code": "UISG",
+    "venue": "廣州譽德萊外籍人員子女學校"
+  },
+  "core": [
+    {
+      "code": "CHI",
+      "name": "中國語文 (Chinese Language)",
+      "papers": [
+        {
+          "name": "卷一 (閱讀)",
+          "time": 90
+        },
+        {
+          "name": "卷二 (寫作)",
+          "time": 135
+        }
+      ]
+    },
+    {
+      "code": "ENG",
+      "name": "英國語文 (English Language)",
+      "papers": [
+        {
+          "name": "Paper 1 (Reading)",
+          "time": 90
+        },
+        {
+          "name": "Paper 2 (Writing)",
+          "time": 60
+        },
+        {
+          "name": "Paper 3 (Listening)",
+          "time": 125
+        },
+        {
+          "name": "Paper 4",
+          "time": 90
+        }
+      ]
+    },
+    {
+      "code": "MATH",
+      "name": "數學 (Mathematics)",
+      "papers": [
+        {
+          "name": "Paper 1 (LQ)",
+          "time": 135
+        },
+        {
+          "name": "Paper 2 (MC)",
+          "time": 75
+        },
+        {
+          "name": "One Paper",
+          "time": 150
+        }
+      ]
+    },
+    {
+      "code": "CSD",
+      "name": "公民與社會發展 (Citizenship and Social Development)",
+      "papers": [
+        {
+          "name": "One Paper",
+          "time": 80
+        }
+      ]
+    },
+    {
+      "code": "SCI",
+      "name": "科學 (Science (integrated))",
+      "papers": [
+        {
+          "name": "One Paper",
+          "time": 90
+        }
+      ]
+    },
+    {
+      "code": "CES",
+      "name": "公社經 (Civics, Society and Economics)",
+      "papers": [
+        {
+          "name": "One Paper",
+          "time": 60
+        }
+      ]
+    }
+  ],
+  "electives": [
+    {
+      "code": "M1",
+      "name": "數學延伸 M1 (Mathematics Extended Part Module 1)",
+      "papers": [
+        {
+          "name": "M1",
+          "time": 150
+        }
+      ]
+    },
+    {
+      "code": "M2",
+      "name": "數學延伸 M2 (Mathematics Extended Part Module 2)",
+      "papers": [
+        {
+          "name": "M2",
+          "time": 120
+        }
+      ]
+    },
+    {
+      "code": "PHY",
+      "name": "物理 (Physics)",
+      "papers": [
+        {
+          "name": "Paper 1",
+          "time": 90
+        },
+        {
+          "name": "Paper 2",
+          "time": 60
+        }
+      ]
+    },
+    {
+      "code": "CHEM",
+      "name": "化學 (Chemistry)",
+      "papers": [
+        {
+          "name": "Paper 1",
+          "time": 90
+        },
+        {
+          "name": "Paper 2",
+          "time": 60
+        }
+      ]
+    },
+    {
+      "code": "BIO",
+      "name": "生物 (Biology)",
+      "papers": [
+        {
+          "name": "Paper 1",
+          "time": 150
+        },
+        {
+          "name": "Paper 2",
+          "time": 60
+        }
+      ]
+    },
+    {
+      "code": "ECON",
+      "name": "經濟 (Economics)",
+      "papers": [
+        {
+          "name": "Paper 1",
+          "time": 60
+        },
+        {
+          "name": "Paper 2",
+          "time": 150
+        },
+        {
+          "name": "One Paper",
+          "time": 90
+        }
+      ]
+    },
+    {
+      "code": "BAFS",
+      "name": "企業會計 (Business, Accounting and Financial Studies)",
+      "papers": [
+        {
+          "name": "Paper 1",
+          "time": 75
+        },
+        {
+          "name": "Paper 2 (Acct)",
+          "time": 135
+        }
+      ]
+    },
+    {
+      "code": "GEOG",
+      "name": "地理 (Geography)",
+      "papers": [
+        {
+          "name": "Paper 1",
+          "time": 150
+        },
+        {
+          "name": "Paper 2",
+          "time": 75
+        }
+      ]
+    },
+    {
+      "code": "HIST",
+      "name": "歷史 (History)",
+      "papers": [
+        {
+          "name": "Paper 1",
+          "time": 120
+        },
+        {
+          "name": "Paper 2",
+          "time": 75
+        },
+        {
+          "name": "One Paper",
+          "time": 150
+        }
+      ]
+    },
+    {
+      "code": "THS",
+      "name": "旅遊與款待 (Tourism and Hospitality Studies)",
+      "papers": [
+        {
+          "name": "卷一 (MC + 資料回應)",
+          "time": 90
+        },
+        {
+          "name": "卷二 (論述)",
+          "time": 105
+        }
+      ]
+    },
+    {
+      "code": "CHIST",
+      "name": "中史 (Chinese History)",
+      "papers": [
+        {
+          "name": "卷一",
+          "time": 135
+        },
+        {
+          "name": "卷二",
+          "time": 80
+        }
+      ]
+    },
+    {
+      "code": "ICT",
+      "name": "資訊科技 (Information and Communication Technology)",
+      "papers": [
+        {
+          "name": "Paper 1",
+          "time": 120
+        },
+        {
+          "name": "Paper 2",
+          "time": 90
+        }
+      ]
+    }
+  ]
+}
